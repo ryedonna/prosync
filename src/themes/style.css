@@ -1,0 +1,73 @@
+/* Qubit Solutions Global Styles */
+
+:root {
+  /* Qubit Brand Colors */
+  --qubit-primary: #0066cc;
+  --qubit-primary-hover: #0052a3;
+  --qubit-secondary: #6c757d;
+  --qubit-success: #28a745;
+  --qubit-danger: #dc3545;
+  --qubit-warning: #ffc107;
+  --qubit-info: #17a2b8;
+
+  /* Qubit Typography */
+  --qubit-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --qubit-font-size-base: 1rem;
+  --qubit-line-height: 1.5;
+
+  /* Qubit Spacing (8px grid system) */
+  --qubit-space-xs: 0.25rem; /* 4px */
+  --qubit-space-sm: 0.5rem; /* 8px */
+  --qubit-space-md: 1rem; /* 16px */
+  --qubit-space-lg: 1.5rem; /* 24px */
+  --qubit-space-xl: 2rem; /* 32px */
+  --qubit-space-xxl: 3rem; /* 48px */
+
+  /* Qubit Border Radius */
+  --qubit-radius-sm: 4px;
+  --qubit-radius-md: 8px;
+  --qubit-radius-lg: 12px;
+  --qubit-radius-full: 9999px;
+
+  /* Qubit Shadows */
+  --qubit-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --qubit-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --qubit-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Qubit Base Typography */
+* {
+  font-family: var(--qubit-font-family);
+}
+
+/* Qubit Component Base Classes */
+.qubit-component {
+  transition: all 0.2s ease;
+}
+
+/* Standardized Focus Styles */
+.qubit-component:focus-visible {
+  outline: 2px solid var(--qubit-primary);
+  outline-offset: 2px;
+}
+
+/* Standardized Hover Effects */
+.qubit-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--qubit-shadow-lg);
+}
+
+/* Standardized Disabled State */
+.qubit-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  :root {
+    --qubit-space-lg: 1rem;
+    --qubit-space-xl: 1.5rem;
+  }
+}
