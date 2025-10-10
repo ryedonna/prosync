@@ -11,35 +11,21 @@ export default defineConfig({
     },
   },
   build: {
+    emptyOutDir: true,
     lib: {
-      entry: resolve(__dirname, 'src/index.js'),
+      entry: resolve(__dirname, 'src/index.ts'),
       name: 'QComponents',
       fileName: (format) => `index.${format}.js`,
-      formats: ['es', 'umd'],
+      formats: ['es', 'cjs'],
     },
     rollupOptions: {
-      external: [
-        'vue',
-        'primevue',
-        /^primevue\/.+/,
-        '@primevue/themes',
-        'date-fns',
-        'lodash-es',
-        'zod',
-      ],
+      external: ['vue', 'primevue'],
       output: {
         globals: {
           vue: 'Vue',
           primevue: 'PrimeVue',
-          '@primevue/themes': 'PrimeVueThemes',
-          'date-fns': 'dateFns',
-          'lodash-es': 'lodashEs',
-          zod: 'zod',
         },
-        assetFileNames: (assetInfo) => {
-          if (assetInfo.name === 'style.css') return 'style.css'
-          return assetInfo.name || ''
-        },
+        inlineDynamicImports: false,
       },
     },
   },
