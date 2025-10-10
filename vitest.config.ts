@@ -1,18 +1,3 @@
-// import { fileURLToPath } from 'node:url'
-// import { mergeConfig, defineConfig, configDefaults } from 'vitest/config'
-// import viteConfig from './vite.config'
-
-// export default mergeConfig(
-//   viteConfig,
-//   defineConfig({
-//     test: {
-//       environment: 'jsdom',
-//       exclude: [...configDefaults.exclude, 'e2e/**'],
-//       root: fileURLToPath(new URL('./', import.meta.url)),
-//     },
-//   }),
-// )
-
 import { fileURLToPath, URL } from 'node:url'
 import { resolve } from 'path'
 import { defineConfig } from 'vite'
@@ -27,13 +12,12 @@ export default defineConfig({
   },
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
+      entry: resolve(__dirname, 'src/index.js'),
       name: 'QComponents',
-      fileName: (format) => `qcomponents.${format}.js`,
+      fileName: (format) => `index.${format}.js`,
       formats: ['es', 'umd'],
     },
     rollupOptions: {
-      // Externalize dependencies that shouldn't be bundled
       external: [
         'vue',
         'primevue',
@@ -47,15 +31,16 @@ export default defineConfig({
         globals: {
           vue: 'Vue',
           primevue: 'PrimeVue',
+          '@primevue/themes': 'PrimeVueThemes',
+          'date-fns': 'dateFns',
+          'lodash-es': 'lodashEs',
+          zod: 'zod',
         },
-        // Preserve CSS
         assetFileNames: (assetInfo) => {
           if (assetInfo.name === 'style.css') return 'style.css'
           return assetInfo.name || ''
         },
       },
     },
-    // Generate TypeScript declarations
-    emitAssets: true,
   },
 })

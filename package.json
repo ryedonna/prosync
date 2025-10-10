@@ -2,12 +2,14 @@
   "name": "@qubit/qcomponents",
   "version": "0.1.0",
   "type": "module",
-  "main": "./dist/qcomponents.umd.js",
-  "module": "./dist/qcomponents.es.js",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/qcomponents.es.js",
-      "require": "./dist/qcomponents.umd.js"
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
     },
     "./dist/style.css": "./dist/style.css"
   },
