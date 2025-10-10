@@ -1,11 +1,19 @@
 {
-  "name": "qcomponents",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@qubit/qcomponents",
+  "version": "0.1.0",
   "type": "module",
-  "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+  "main": "./dist/qcomponents.umd.js",
+  "module": "./dist/qcomponents.es.js",
+  "exports": {
+    ".": {
+      "import": "./dist/qcomponents.es.js",
+      "require": "./dist/qcomponents.umd.js"
+    },
+    "./dist/style.css": "./dist/style.css"
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
