@@ -1,75 +1,44 @@
 <template>
-  <Card :class="cardClasses">
-    <template #header>
+  <div :class="cardClasses">
+    <div v-if="$slots.header || title" class="px-6 py-4 border-b border-gray-200">
       <slot name="header">
-        <div v-if="title || subtitle" class="qubit-card-header">
-          <h3 v-if="title" class="qubit-card-title">{{ title }}</h3>
-          <p v-if="subtitle" class="qubit-card-subtitle">{{ subtitle }}</p>
-        </div>
+        <h3 class="text-lg font-semibold text-gray-900">{{ title }}</h3>
       </slot>
-    </template>
-
-    <template #content>
+    </div>
+    
+    <div class="px-6 py-4">
       <slot />
-    </template>
-
-    <template #footer v-if="$slots.footer">
+    </div>
+    
+    <div v-if="$slots.footer" class="px-6 py-4 border-t border-gray-200 bg-gray-50">
       <slot name="footer" />
-    </template>
-  </Card>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import Card from 'primevue/card'
 
-interface Props {
+export interface CardProps {
   title?: string
-  subtitle?: string
-  hoverable?: boolean
+  elevated?: boolean
   bordered?: boolean
+  hoverable?: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<CardProps>(), {
+  title: '',
+  elevated: true,
+  bordered: false,
   hoverable: false,
-  bordered: true,
 })
 
-const cardClasses = computed(() => [
-  'qubit-card',
-  'qubit-component',
-  {
-    'qubit-hover-lift': props.hoverable,
-    'qubit-card--bordered': props.bordered,
-  },
-])
+const cardClasses = computed(() => {
+  const base = 'bg-white rounded-lg overflow-hidden'
+  const elevation = props.elevated ? 'shadow-md' : ''
+  const border = props.bordered ? 'border border-gray-200' : ''
+  const hover = props.hoverable ? 'transition-shadow hover:shadow-lg' : ''
+  
+  return [base, elevation, border, hover].filter(Boolean).join(' ')
+})
 </script>
-
-<style scoped>
-.qubit-card {
-  border-radius: var(--qubit-radius-lg);
-  box-shadow: var(--qubit-shadow-md);
-}
-
-.qubit-card--bordered {
-  border: 1px solid #e9ecef;
-}
-
-.qubit-card-header {
-  padding: var(--qubit-space-lg);
-  border-bottom: 1px solid #e9ecef;
-}
-
-.qubit-card-title {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #212529;
-}
-
-.qubit-card-subtitle {
-  margin: var(--qubit-space-xs) 0 0;
-  font-size: 0.875rem;
-  color: #6c757d;
-}
-</style>

@@ -1,53 +1,32 @@
 import type { App, Plugin } from 'vue'
-import PrimeVue from 'primevue/config'
-import './themes/style.css'
 
-// Components
+// Import styles
+import './styles/main.css'
+
+// Import components
 import { Button } from './components/Button'
 import { Card } from './components/Card'
-import Theme from './themes/themes'
+import { Input } from './components/Input'
+import { Select } from './components/Select'
 
-// Composables
-export { useQubitValidation } from './composables/useQubitValidation'
-export { useQubitFormat } from './composables/useQubitFormat'
+// Export individual components
+export { Button, Card, Input, Select }
 
-// Utils
-export { formatters } from './utils/formatters'
-export { validators, validate } from './utils/validators'
+// Export types
+export type { ButtonProps } from './components/Button'
+export type { CardProps } from './components/Card'
+export type { InputProps } from './components/Input'
+export type { SelectProps } from './components/Select'
 
-// Types
-export * from './types'
-
-// Export components
-export { Button, Card }
-
-// Main plugin
-const QComponents: Plugin = {
-  install(app: App, options = {}) {
-    // Setup PrimeVue with Qubit theme
-    app.use(PrimeVue, {
-      theme: {
-        preset: Theme,
-        options: {
-          prefix: 'q',
-          darkModeSelector: '.dark-mode',
-          cssLayer: false,
-        },
-      },
-    })
-
-    // Register components globally
-    app.component('Button', Button)
-    app.component('Card', Card)
-
-    // Provide Qubit config
-    app.provide('qubitConfig', {
-      brandName: 'Qubit Solutions',
-      dateFormat: 'DD/MM/YYYY',
-      currencySymbol: 'RM',
-      ...options,
-    })
+// Create plugin for global registration
+export const VueComponentLibrary: Plugin = {
+  install(app: App) {
+    app.component('AppButton', Button)
+    app.component('AppCard', Card)
+    app.component('AppInput', Input)
+    app.component('AppSelect', Select)
   },
 }
 
-export default QComponents
+// Also export as default for convenience
+export default VueComponentLibrary
