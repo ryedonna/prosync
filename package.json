@@ -30,8 +30,7 @@
     "build": "vite build",
     "build:types": "vue-tsc --declaration --emitDeclarationOnly",
     "build:all": "npm run build && npm run build:types",
-    "preview": "vite preview",
-    "postinstall": "npm run build"
+    "preview": "vite preview"
   },
   "peerDependencies": {
     "vue": "^3.4.0",
