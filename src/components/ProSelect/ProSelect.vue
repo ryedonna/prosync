@@ -32,7 +32,7 @@
 import { computed, ref } from 'vue'
 import PrimeDropdown from 'primevue/dropdown'
 
-export interface SelectProps {
+export interface ProSelectProps {
   modelValue?: any
   options: any[]
   label?: string
@@ -47,7 +47,7 @@ export interface SelectProps {
   showClear?: boolean
 }
 
-const props = withDefaults(defineProps<SelectProps>(), {
+const props = withDefaults(defineProps<ProSelectProps>(), {
   placeholder: 'Select an option',
   optionLabel: 'label',
   optionValue: 'value',

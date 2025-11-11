@@ -104,13 +104,13 @@ import 'primevue/resources/themes/lara-light-blue/theme.css'
 import 'primeicons/primeicons.css'
 
 // Import your component library
-import ComponentLibrary from '@prosync/ui-component-kit'
+import ProsyncUIComponents from '@prosync/ui-component-kit'
 import '@prosync/ui-component-kit/style.css'
 
 const app = createApp(App)
 
 app.use(PrimeVue)
-app.use(ComponentLibrary)
+app.use(ProsyncUIComponents)
 
 app.mount('#app')
 ```
@@ -119,39 +119,39 @@ app.mount('#app')
 
 ```vue
 <script setup lang="ts">
-import { Button, Card, Input } from '@prosync/ui-component-kit'
+import { ProButton, ProCard, ProInput } from '@prosync/ui-component-kit'
 import '@prosync/ui-component-kit/style.css'
 </script>
 
 <template>
-  <Card title="Login Form">
-    <Input
+  <ProCard title="Login Form">
+    <ProInput
       v-model="email"
       label="Email"
       type="email"
       placeholder="Enter your email"
     />
     
-    <Input
+    <ProInput
       v-model="password"
       label="Password"
       type="password"
       placeholder="Enter your password"
     />
     
-    <Button variant="primary" @click="handleLogin">
+    <ProButton variant="primary" @click="handleLogin">
       Login
-    </Button>
-  </Card>
+    </ProButton>
+  </ProCard>
 </template>
 ```
 
 ## Available Components
 
-### Button
+### ProButton
 
 ```vue
-<Button
+<ProButton
   variant="primary"
   size="md"
   :loading="false"
@@ -159,7 +159,7 @@ import '@prosync/ui-component-kit/style.css'
   @click="handleClick"
 >
   Click Me
-</Button>
+</ProButton>
 ```
 
 **Props:**
@@ -169,10 +169,10 @@ import '@prosync/ui-component-kit/style.css'
 - `loading`: boolean
 - `fullWidth`: boolean
 
-### Card
+### ProCard
 
 ```vue
-<Card
+<ProCard
   title="Card Title"
   :elevated="true"
   :bordered="false"
@@ -187,7 +187,7 @@ import '@prosync/ui-component-kit/style.css'
   <template #footer>
     Card Footer
   </template>
-</Card>
+</ProCard>
 ```
 
 **Props:**
@@ -196,10 +196,10 @@ import '@prosync/ui-component-kit/style.css'
 - `bordered`: boolean
 - `hoverable`: boolean
 
-### Input
+### ProInput
 
 ```vue
-<Input
+<ProInput
   v-model="value"
   label="Label"
   placeholder="Placeholder"
@@ -222,6 +222,35 @@ import '@prosync/ui-component-kit/style.css'
 - `error`: string
 - `hint`: string
 - `size`: 'sm' | 'md' | 'lg'
+
+### ProSelect
+
+```vue
+<ProSelect
+  v-model="selectedValue"
+  :options="options"
+  label="Select Label"
+  placeholder="Choose an option"
+  option-label="label"
+  option-value="value"
+  :filter="true"
+  :show-clear="true"
+/>
+```
+
+**Props:**
+- `modelValue`: any
+- `options`: any[]
+- `label`: string
+- `placeholder`: string
+- `optionLabel`: string (default: 'label')
+- `optionValue`: string (default: 'value')
+- `disabled`: boolean
+- `required`: boolean
+- `error`: string
+- `hint`: string
+- `filter`: boolean
+- `showClear`: boolean
 
 ## Customization
 

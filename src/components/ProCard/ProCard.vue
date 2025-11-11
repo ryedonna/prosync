@@ -19,14 +19,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-export interface CardProps {
+export interface ProCardProps {
   title?: string
   elevated?: boolean
   bordered?: boolean
   hoverable?: boolean
 }
 
-const props = withDefaults(defineProps<CardProps>(), {
+const props = withDefaults(defineProps<ProCardProps>(), {
   title: '',
   elevated: true,
   bordered: false,

@@ -35,7 +35,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-export interface InputProps {
+export interface ProInputProps {
   modelValue?: string | number
   label?: string
   placeholder?: string
@@ -47,7 +47,7 @@ export interface InputProps {
   size?: 'sm' | 'md' | 'lg'
 }
 
-const props = withDefaults(defineProps<InputProps>(), {
+const props = withDefaults(defineProps<ProInputProps>(), {
   modelValue: '',
   type: 'text',
   disabled: false,

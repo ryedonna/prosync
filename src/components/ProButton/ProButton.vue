@@ -14,7 +14,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-export interface ButtonProps {
+export interface ProButtonProps {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
   size?: 'sm' | 'md' | 'lg'
   disabled?: boolean
@@ -22,7 +22,7 @@ export interface ButtonProps {
   fullWidth?: boolean
 }
 
-const props = withDefaults(defineProps<ButtonProps>(), {
+const props = withDefaults(defineProps<ProButtonProps>(), {
   variant: 'primary',
   size: 'md',
   disabled: false,

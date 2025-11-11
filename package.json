@@ -2,7 +2,7 @@
   "name": "@prosync/ui-component-kit",
   "version": "0.1.0",
   "type": "module",
-  "description": "Reusable Vue 3 component library with PrimeVue and Tailwind CSS",
+  "description": "Reusable Vue 3 component library with PrimeVue and Tailwind CSS for Prosync applications",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ryedonna/prosync.git"
@@ -30,7 +30,8 @@
     "build": "vite build",
     "build:types": "vue-tsc --declaration --emitDeclarationOnly",
     "build:all": "npm run build && npm run build:types",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "postinstall": "npm run build"
   },
   "peerDependencies": {
     "vue": "^3.4.0",
@@ -50,7 +51,10 @@
   },
   "keywords": [
     "vue",
+    "vue3",
     "component-library",
+    "ui-components-kit",
+    "prosync",
     "primevue",
     "tailwindcss",
     "typescript"
