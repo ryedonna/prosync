@@ -1,8 +1,16 @@
 {
-  "name": "@qubit/prosync",
+  "name": "@prosync/ui-component-kit",
   "version": "0.1.0",
   "type": "module",
   "description": "Reusable Vue 3 component library with PrimeVue and Tailwind CSS",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ryedonna/prosync.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ryedonna/prosync/issues"
+  },
+  "homepage": "https://github.com/ryedonna/prosync#readme",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
