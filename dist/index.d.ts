@@ -9,11 +9,12 @@ declare const __VLS_component: DefineComponent<ProButtonProps, {}, {}, {}, {}, C
 }, string, PublicProps, Readonly<ProButtonProps> & Readonly<{
     onClick?: ((event: MouseEvent) => any) | undefined;
 }>, {
-    variant: "primary" | "secondary" | "outline" | "ghost" | "danger";
+    variant: "primary" | "secondary" | "dark" | "plain";
     size: "sm" | "md" | "lg";
     disabled: boolean;
     loading: boolean;
     fullWidth: boolean;
+    iconOnly: boolean;
 }, {}, {}, {}, string, ComponentProvideOptions, false, {}, HTMLButtonElement>;
 
 declare const __VLS_component_2: DefineComponent<ProCardProps, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, PublicProps, Readonly<ProCardProps> & Readonly<{}>, {
@@ -43,6 +44,9 @@ declare function __VLS_template(): {
     attrs: Partial<{}>;
     slots: {
         default?(_: {}): any;
+        default?(_: {}): any;
+        iconLeft?(_: {}): any;
+        iconRight?(_: {}): any;
     };
     refs: {};
     rootEl: HTMLButtonElement;
@@ -95,11 +99,12 @@ declare type __VLS_WithTemplateSlots_3<T, S> = T & {
 export declare const ProButton: __VLS_WithTemplateSlots<typeof __VLS_component, __VLS_TemplateResult["slots"]>;
 
 export declare interface ProButtonProps {
-    variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+    variant?: 'primary' | 'secondary' | 'dark' | 'plain';
     size?: 'sm' | 'md' | 'lg';
     disabled?: boolean;
     loading?: boolean;
     fullWidth?: boolean;
+    iconOnly?: boolean;
 }
 
 export declare const ProCard: __VLS_WithTemplateSlots_2<typeof __VLS_component_2, __VLS_TemplateResult_2["slots"]>;
