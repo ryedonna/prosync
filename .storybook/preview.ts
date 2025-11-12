@@ -1,5 +1,17 @@
 import type { Preview } from '@storybook/vue3-vite'
+import { setup } from '@storybook/vue3'
+import PrimeVue from 'primevue/config'
 import '../src/styles/main.css'
+import 'primevue/resources/themes/lara-light-blue/theme.css'
+import 'primevue/resources/primevue.min.css'
+
+// Setup PrimeVue in Storybook
+setup((app) => {
+  app.use(PrimeVue, {
+    unstyled: false,
+    ripple: true,
+  })
+})
 
 const preview: Preview = {
   parameters: {
