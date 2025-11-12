@@ -1,13 +1,22 @@
 <template>
   <button
     :class="buttonClasses"
-    :disabled="disabled"
+    :disabled="disabled || loading"
     @click="handleClick"
   >
-    <span v-if="loading" class="mr-2">
-      <i class="pi pi-spin pi-spinner"></i>
-    </span>
-    <slot />
+    <!-- Icon only variant -->
+    <template v-if="iconOnly">
+      <slot />
+    </template>
+    
+    <!-- Text with icons variant -->
+    <template v-else>
+      <slot name="iconLeft" />
+      <span v-if="$slots.default" class="text-button">
+        <slot />
+      </span>
+      <slot name="iconRight" />
+    </template>
   </button>
 </template>
 
@@ -15,11 +24,12 @@
 import { computed } from 'vue'
 
 export interface ProButtonProps {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
+  variant?: 'primary' | 'secondary' | 'dark' | 'plain'
   size?: 'sm' | 'md' | 'lg'
   disabled?: boolean
   loading?: boolean
   fullWidth?: boolean
+  iconOnly?: boolean
 }
 
 const props = withDefaults(defineProps<ProButtonProps>(), {
@@ -28,6 +38,7 @@ const props = withDefaults(defineProps<ProButtonProps>(), {
   disabled: false,
   loading: false,
   fullWidth: false,
+  iconOnly: false,
 })
 
 const emit = defineEmits<{
@@ -35,26 +46,50 @@ const emit = defineEmits<{
 }>()
 
 const buttonClasses = computed(() => {
-  const base = 'inline-flex items-center justify-center font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2'
+  const baseStyles = 'inline-flex items-center justify-center font-medium rounded transition-all focus:outline-none shadow-xs'
   
+  // Icon only styling
+  if (props.iconOnly) {
+    const iconBase = 'w-8 h-8 flex items-center justify-center'
+    const iconVariants = {
+      primary: 'bg-blue-500 hover:bg-blue-600 text-white',
+      secondary: 'bg-gray-100 hover:bg-gray-200 border border-gray-300 text-gray-900',
+      dark: 'bg-gray-900 hover:bg-black text-white',
+      plain: 'text-gray-900 hover:bg-gray-100',
+    }
+    
+    const disabledClass = props.disabled || props.loading 
+      ? props.variant === 'plain' 
+        ? 'text-gray-400 cursor-not-allowed' 
+        : 'bg-gray-100 border-gray-300 text-gray-400 cursor-not-allowed' 
+      : ''
+    
+    return [iconBase, iconVariants[props.variant], disabledClass].filter(Boolean).join(' ')
+  }
+  
+  // Text button styling
   const variants = {
-    primary: 'bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500',
-    secondary: 'bg-gray-600 text-white hover:bg-gray-700 focus:ring-gray-500',
-    outline: 'border-2 border-primary-600 text-primary-600 hover:bg-primary-50 focus:ring-primary-500',
-    ghost: 'text-primary-600 hover:bg-primary-50 focus:ring-primary-500',
-    danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
+    primary: 'bg-blue-500 hover:bg-blue-700 text-white',
+    secondary: 'bg-gray-100 hover:bg-gray-200 border border-gray-300 text-gray-900',
+    dark: 'bg-gray-900 hover:bg-black text-white',
+    plain: 'text-gray-900 hover:bg-gray-100',
   }
   
   const sizes = {
-    sm: 'px-3 py-1.5 text-sm',
-    md: 'px-4 py-2 text-base',
-    lg: 'px-6 py-3 text-lg',
+    sm: 'px-3 py-1.5 text-xs gap-1.5',
+    md: 'px-3 py-1.5 text-sm gap-1.5',
+    lg: 'px-4 py-2 text-base gap-2',
   }
   
-  const disabledClass = props.disabled || props.loading ? 'opacity-50 cursor-not-allowed' : ''
+  const disabledClass = props.disabled || props.loading 
+    ? 'opacity-50 cursor-not-allowed'
+    : ''
+  
   const widthClass = props.fullWidth ? 'w-full' : ''
   
-  return [base, variants[props.variant], sizes[props.size], disabledClass, widthClass].join(' ')
+  return [baseStyles, variants[props.variant], sizes[props.size], disabledClass, widthClass]
+    .filter(Boolean)
+    .join(' ')
 })
 
 const handleClick = (event: MouseEvent) => {
@@ -63,3 +98,10 @@ const handleClick = (event: MouseEvent) => {
   }
 }
 </script>
+
+<style scoped>
+.text-button {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+}</style>
